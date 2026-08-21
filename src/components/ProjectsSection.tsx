@@ -1,290 +1,302 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import ScrollStack, { ScrollStackItem } from './ScrollStack';
+import React, { useRef, useState } from 'react';
+import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+import aboutImg from '../assets/about.png';
 
-interface Project {
-  number: string;
-  title: string;
-  category: string;
-  description: string;
-  githubUrl: string;
-  tech: string[];
-  metrics: { label: string; value: string }[];
-}
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.18,
+      delayChildren: 0.15,
+    },
+  },
+};
 
-const projects: Project[] = [
-  {
-    number: '01',
-    title: 'PolicyGuard AI',
-    category: 'AI / LEGAL-TECH PLATFORM',
-    description:
-      'AI-powered platform engineered for automated privacy policy analysis and legal contract auditing across web, desktop, and mobile. Implements NLP extraction, real-time risk alert detection, and generative risk score intelligence.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
-    tech: [
-      'React.js',
-      'React Native',
-      'Electron.js',
-      'Node.js',
-      'Express.js',
-      'MongoDB Atlas',
-      'OpenAI API',
-      'Prompt Eng',
-      'NLP',
-      'Docker',
-      'JWT',
-    ],
-    metrics: [
-      { label: 'PLATFORMS', value: 'Web, Mobile, Desktop' },
-      { label: 'ENGINE', value: 'OpenAI NLP / GPT' },
-      { label: 'PIPELINE', value: 'Automated Scoring' },
-    ],
+const fadeUpVariants: Variants = {
+  hidden: { opacity: 0, y: 30, filter: 'blur(10px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 1.2,
+      ease: [0.16, 1, 0.3, 1],
+    },
   },
-  {
-    number: '02',
-    title: 'Software Release Risk Heatmap',
-    category: 'MACHINE LEARNING / DEV PLATFORM',
-    description:
-      'Full-stack predictive release management platform utilizing Machine Learning. Implements a trained Random Forest classifier to categorize release stability from Low to Critical risk, rendered over a live interactive team heatmap.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
-    tech: [
-      'React.js',
-      'TypeScript',
-      'Python',
-      'FastAPI',
-      'scikit-learn',
-      'PostgreSQL',
-      'Tailwind CSS',
-      'REST APIs',
-      'JWT',
-    ],
-    metrics: [
-      { label: 'MODEL', value: 'Random Forest' },
-      { label: 'ACCURACY', value: 'High Precision' },
-      { label: 'DASHBOARD', value: 'Live Risk Heatmap' },
-    ],
-  },
-  {
-    number: '03',
-    title: 'Multi-Tenant SaaS Platform',
-    category: 'CLOUD / DISTRIBUTED SYSTEM',
-    description:
-      'Enterprise-grade multi-tenant platform built for unified management of teams, projects, and execution lifecycles. Architected with strict tenant data isolation, granular Role-Based Access Control (RBAC), and containerized deployments.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
-    tech: [
-      'Node.js',
-      'Express.js',
-      'PostgreSQL',
-      'React',
-      'Docker',
-      'JWT',
-      'RBAC',
-      'REST APIs',
-    ],
-    metrics: [
-      { label: 'ARCHITECTURE', value: 'Multi-Tenant' },
-      { label: 'SECURITY', value: 'RBAC Isolation' },
-      { label: 'CONTAINERS', value: 'Docker Compose' },
-    ],
-  },
-  {
-    number: '04',
-    title: 'Payment Gateway with Hosted Checkout',
-    category: 'FINTECH / PAYMENT SYSTEMS',
-    description:
-      'End-to-end hosted payment gateway infrastructure supporting seamless merchant order generation, multi-currency processing, and secure consumer checkout via UPI and Cards with webhook transaction verification.',
-    githubUrl: 'https://github.com/lohithadamisetti123',
-    tech: [
-      'Node.js',
-      'Spring Boot',
-      'PostgreSQL',
-      'React',
-      'Docker',
-      'REST APIs',
-      'UPI / Card Integrations',
-    ],
-    metrics: [
-      { label: 'PROTOCOLS', value: 'UPI & Cards' },
-      { label: 'BACKEND', value: 'Spring Boot + Node' },
-      { label: 'DATABASE', value: 'ACID PostgreSQL' },
-    ],
-  },
-];
+};
 
-export const ProjectsSection: React.FC = () => {
+export const AboutSection: React.FC = () => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isCardHovered, setIsCardHovered] = useState(false);
+
+  // 1. Motion Values
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const spotlightX = useMotionValue(200);
+  const spotlightY = useMotionValue(200);
+
+  // 2. Springs for 3D Physics
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [16, -16]), { damping: 18, stiffness: 220 });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-16, 16]), { damping: 18, stiffness: 220 });
+
+  // 3. Top-Level Unconditional Transform for Spotlight Background
+  const spotlightBg = useTransform(
+    [spotlightX, spotlightY],
+    ([x, y]) => `radial-gradient(circle 240px at ${x}px ${y}px, rgba(255,255,255,0.35), rgba(212,175,55,0.18), transparent 80%)`
+  );
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+    spotlightX.set(e.clientX - rect.left);
+    spotlightY.set(e.clientY - rect.top);
+  };
+
+  const handleMouseEnter = () => setIsCardHovered(true);
+
+  const handleMouseLeave = () => {
+    setIsCardHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
-    <section
-      id="work"
-      className="relative w-full bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-20 pb-32 px-6 sm:px-12 lg:px-20"
+    <section 
+      id="about" 
+      className="relative w-screen min-h-screen bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black py-24 lg:py-32 px-6 sm:px-12 lg:px-20 overflow-hidden flex items-center"
     >
-      {/* Studio Ambient Glows */}
-      <div className="absolute top-1/4 left-1/3 w-[36rem] h-[36rem] bg-[#D4AF37]/5 rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-[#8C6D4F]/5 rounded-full blur-[170px] pointer-events-none" />
+      {/* ================= BACKGROUND GLOWS & FLOATING PARTICLES ================= */}
+      <motion.div 
+        animate={{ scale: [1, 1.2, 1], opacity: [0.08, 0.16, 0.08] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/4 left-1/6 w-[32rem] h-[32rem] bg-[#D4AF37] rounded-full blur-[160px] pointer-events-none"
+      />
+      <motion.div 
+        animate={{ scale: [1.2, 1, 1.2], opacity: [0.05, 0.12, 0.05] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute bottom-1/6 right-1/4 w-[28rem] h-[28rem] bg-[#8C6D4F] rounded-full blur-[170px] pointer-events-none"
+      />
 
       <div className="max-w-7xl mx-auto w-full relative z-10">
         
         {/* Eyebrow Header */}
-        <motion.div
+        <motion.div 
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="flex items-center space-x-4 mb-5"
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center space-x-4 mb-10"
         >
-          <span
+          <span 
             className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            02 / FEATURED WORK
+            01 / ABOUT ME
           </span>
           <div className="w-20 h-[1px] bg-gradient-to-r from-[#D4AF37]/80 via-[#8C6D4F]/40 to-transparent" />
         </motion.div>
 
-        {/* Section Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-16"
-        >
-          <h2
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight uppercase leading-[0.85] select-none"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        {/* Main Grid: Content + Portrait */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          {/* ================= LEFT CONTENT (7 COLS) ================= */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="lg:col-span-7 flex flex-col justify-center"
           >
-            <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-              SELECTED WORKS.
-            </span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
-              ENGINEERED VALUE.
-            </span>
-          </h2>
+            {/* Cinematic Headline with Glow Flare */}
+            <motion.div variants={fadeUpVariants} className="relative mb-6 select-none">
+              <h2
+                className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.88]"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
+                  I DON'T JUST WRITE CODE.
+                </span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.3)]">
+                  I BUILD WHAT'S NEXT.
+                </span>
+              </h2>
+            </motion.div>
 
-          <p
-            className="text-xs sm:text-sm font-light text-[#A8988B] max-w-sm mt-4 md:mt-0 leading-relaxed"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
-          >
-            Scroll down to unfold the system architecture cards. Each platform was built to solve complex operational challenges.
-          </p>
-        </motion.div>
+            {/* Concise Bio Paragraph */}
+            <motion.p
+              variants={fadeUpVariants}
+              className="text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-10 max-w-xl"
+              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            >
+              I'm <span className="text-[#F3DBB3] font-medium">Jayshri Thagunna</span>[cite: 2], originally from Pithoragarh, Uttarakhand[cite: 2], currently pursuing an MCA at Lovely Professional University[cite: 2]. Passionate about software engineering, Retrieval-Augmented Generation (RAG)[cite: 2], and Agentic AI architectures, turning complex computational ideas into clean, functional solutions.
+            </motion.p>
 
-        {/* React Bits Stacking Deck */}
-        {/* React Bits Stacking Deck */}
-<ScrollStack
-  itemDistance={20}
-  itemScale={0.035}
-  itemStackDistance={28}
-  stackPosition="15%"
-  scaleEndPosition="6%"
-  baseScale={0.88}
-  useWindowScroll={true}
->
-          {projects.map((project) => (
-            <ScrollStackItem key={project.title}>
-              <div className="relative w-full rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-8 sm:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]">
-                
-                {/* Top Gold Border Light Flare */}
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent" />
-
-                {/* Corner Minimal L-Brackets */}
-                <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-                <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-                <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-                <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-
-                {/* Big Background Watermark Number */}
-                <span
-                  className="absolute -bottom-6 -right-3 text-8xl sm:text-9xl font-bold text-[#EAD8C7]/5 select-none pointer-events-none leading-none"
+            {/* Concise 4-Item Achievement Metrics Grid */}
+            <motion.div 
+              variants={fadeUpVariants}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 pb-2 border-t border-[#8C6D4F]/25"
+            >
+              {/* Stat 1 */}
+              <div className="flex flex-col">
+                <span 
+                  className="text-3xl sm:text-4xl font-light text-[#F4EBE2] tracking-tight"
                   style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                 >
-                  {project.number}
+                  8.17
                 </span>
+                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                  MCA CGPA[cite: 2]
+                </span>
+              </div>
 
-                {/* Content Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
-                  
-                  {/* Left Column (7 Cols) */}
-                  <div className="lg:col-span-7 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center space-x-3 mb-4">
-                        <span className="text-xs font-mono font-bold text-[#D4AF37]">
-                          {project.number} //
-                        </span>
-                        <span className="text-[10.5px] font-mono tracking-[0.25em] uppercase text-[#A8988B]">
-                          {project.category}
-                        </span>
-                      </div>
+              {/* Stat 2 */}
+              <div className="flex flex-col">
+                <span 
+                  className="text-3xl sm:text-4xl font-light text-[#D4AF37] tracking-tight"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                >
+                  Top 10
+                </span>
+                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                  Gear Up Hackathon
+                </span>
+              </div>
 
-                      <h3
-                        className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white mb-4 group-hover:text-[#F7E7C4] transition-colors uppercase leading-[0.9]"
-                        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                      >
-                        {project.title}
-                      </h3>
+              {/* Stat 3 */}
+              <div className="flex flex-col">
+                <span 
+                  className="text-3xl sm:text-4xl font-light text-[#F4EBE2] tracking-tight"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                >
+                  72.3%
+                </span>
+                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                  BCA Score[cite: 2]
+                </span>
+              </div>
 
-                      <p
-                        className="text-xs sm:text-sm md:text-[14px] font-light text-[#BDB0A4] leading-[1.85] tracking-wide mb-8 max-w-2xl"
-                        style={{ fontFamily: "'Montserrat', sans-serif" }}
-                      >
-                        {project.description}
-                      </p>
-                    </div>
+              {/* Stat 4 */}
+              <div className="flex flex-col">
+                <span 
+                  className="text-3xl sm:text-4xl font-light text-[#D4AF37] tracking-tight"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                >
+                  RAG/AI
+                </span>
+                <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
+                  Core Focus[cite: 2]
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
 
-                    {/* Tech Stack Pills */}
-                    <div className="flex flex-wrap gap-2 pt-6 border-t border-[#8C6D4F]/25">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="px-3 py-1 text-[10px] font-medium tracking-[0.16em] uppercase rounded-sm border border-[#8C6D4F]/40 bg-[#16120E] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 transition-all duration-300"
-                          style={{ fontFamily: "'Montserrat', sans-serif" }}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+          {/* ================= RIGHT PORTRAIT FRAME (PERFECT LOCKED GEOMETRY) ================= */}
+          <div className="lg:col-span-5 flex items-center justify-center relative perspective-[1400px]">
+            
+            {/* Ambient Animated Gold Glow Ring Behind Frame */}
+            <motion.div 
+              animate={{
+                scale: isCardHovered ? 1.15 : 1,
+                opacity: isCardHovered ? 0.35 : 0.15,
+                rotate: isCardHovered ? 180 : 0
+              }}
+              transition={{ duration: 3, ease: "easeOut" }}
+              className="absolute -inset-6 bg-[conic-gradient(from_0deg,#D4AF37_0%,#8C6D4F_30%,transparent_60%,#D4AF37_100%)] blur-2xl rounded-3xl pointer-events-none"
+            />
 
-                  {/* Right Column (5 Cols) */}
-                  <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 lg:pl-6 lg:border-l lg:border-[#8C6D4F]/25">
-                    <div className="space-y-3">
-                      <span className="text-[9.5px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F] block mb-2">
-                        // ARCHITECTURE METRICS
-                      </span>
-                      {project.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="p-3.5 rounded-sm border border-[#8C6D4F]/25 bg-[#050403] flex items-center justify-between"
-                        >
-                          <span className="text-[10px] font-mono text-[#A8988B]">
-                            {m.label}
-                          </span>
-                          <span className="text-[11px] font-mono font-medium text-[#F7E7C4]">
-                            {m.value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
+            {/* Drifting Gold Spark Embers on Hover */}
+            {isCardHovered && (
+              <>
+                <motion.div
+                  initial={{ opacity: 0, y: 10, x: -20 }}
+                  animate={{ opacity: [0, 1, 0], y: -50, x: -30 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
+                  className="absolute top-1/4 -left-6 w-1.5 h-1.5 bg-[#F3DBB3] rounded-full blur-[1px] shadow-[0_0_8px_#D4AF37] pointer-events-none z-30"
+                />
+                <motion.div
+                  initial={{ opacity: 0, y: 20, x: 20 }}
+                  animate={{ opacity: [0, 1, 0], y: -60, x: 40 }}
+                  transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut', delay: 0.3 }}
+                  className="absolute bottom-1/3 -right-6 w-2 h-2 bg-[#D4AF37] rounded-full blur-[1px] shadow-[0_0_10px_#D4AF37] pointer-events-none z-30"
+                />
+              </>
+            )}
 
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center space-x-3 px-6 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.24em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
-                      style={{ fontFamily: "'Montserrat', sans-serif" }}
-                    >
-                      <span>VIEW ON GITHUB</span>
-                      <span className="text-xs">↗</span>
-                    </a>
-                  </div>
+            {/* 3D Holographic Main Card Container */}
+            <motion.div
+              ref={cardRef}
+              style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+              onMouseMove={handleMouseMove}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative p-3.5 border border-[#8C6D4F]/40 rounded-sm bg-[#120F0C]/80 backdrop-blur-xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] cursor-pointer group transition-colors duration-500 hover:border-[#D4AF37]/80"
+            >
+              {/* Dynamic Laser Border Pulse on Card Perimeter */}
+              <div className="absolute inset-0 rounded-sm pointer-events-none overflow-hidden">
+                <motion.div 
+                  animate={{ x: isCardHovered ? ['-100%', '200%'] : '-100%' }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+                  className="w-1/2 h-full bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent skew-x-12"
+                />
+              </div>
 
+              {/* Locked Corner Gold Accent Brackets */}
+              <div className="pointer-events-none">
+                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#D4AF37] transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#D4AF37] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#D4AF37] transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#D4AF37] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+              </div>
+
+              {/* Portrait Image Canvas */}
+              <div className="relative overflow-hidden w-full max-w-[390px] aspect-[4/5] bg-black rounded-sm">
+                {/* Main Portrait */}
+                <img
+                  src={aboutImg}
+                  alt="Jayshri Thagunna"
+                  className="w-full h-full object-cover object-top filter brightness-[0.94] contrast-[1.06] saturate-[1.02] group-hover:brightness-105 group-hover:contrast-[1.12] transition-all duration-700 ease-out"
+                />
+
+                {/* Mouse-Tracked Holographic Glass Spotlight Sweep */}
+                <motion.div
+                  className="absolute inset-0 pointer-events-none mix-blend-overlay transition-opacity duration-300"
+                  style={{
+                    background: spotlightBg,
+                    opacity: isCardHovered ? 1 : 0,
+                  }}
+                />
+
+                {/* Bottom Film Noir Shadow */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
+
+                {/* Monoline Signature */}
+                <div className="absolute bottom-4 right-4 z-20 select-none">
+                  <span 
+                    className="text-3xl text-[#F2D8A7] drop-shadow-[0_0_12px_rgba(242,216,167,0.5)] transition-colors duration-300 group-hover:text-white"
+                    style={{ fontFamily: "'Herr Von Muellerhoff', cursive" }}
+                  >
+                    Jayshri
+                  </span>
                 </div>
               </div>
-            </ScrollStackItem>
-          ))}
-        </ScrollStack>
+            </motion.div>
+          </div>
+
+        </div>
 
       </div>
     </section>
   );
 };
 
-export default ProjectsSection;
+export default AboutSection;

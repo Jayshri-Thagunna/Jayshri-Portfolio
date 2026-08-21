@@ -13,38 +13,38 @@ interface RouteStop {
 const journey: RouteStop[] = [
   {
     id: '01',
-    year: 'MAY - JUN 2026',
-    title: 'FULL STACK & MOBILE INTERN',
-    organization: 'TECHNICAL HUB PVT LTD',
-    description: 'Engineered cross-platform mobile and responsive web applications utilizing React Native and modern full-stack workflows.',
+    year: '2025 - PRESENT',
+    title: 'MASTER OF COMPUTER APPLICATIONS',
+    organization: 'LOVELY PROFESSIONAL UNIVERSITY',
+    description: 'Pursuing MCA (CGPA: 8.17) with a focus on advanced computing, Retrieval-Augmented Generation, and Agentic AI architectures[cite: 2].',
   },
   {
     id: '02',
-    year: '2026 MILESTONE',
-    title: 'TOP 100 NATIONAL TEAM',
-    organization: 'MYNTRA WEFORSHE HACKERRAMP',
-    description: 'Ranked among the Top 100 nationwide teams while maintaining Department Topper status (9.07 CGPA) in Data Science.',
+    year: 'JUL 2025 - SEP 2025',
+    title: 'HUMAN RESOURCES INTERN',
+    organization: 'THE ENTREPRENEURSHIP NETWORK',
+    description: 'Screened candidate resumes, coordinated interview schedules, and managed day-to-day candidate communication throughout the recruitment process[cite: 2].',
   },
   {
     id: '03',
-    year: 'MAY - JUN 2025',
-    title: 'FULL STACK TRAINEE',
-    organization: 'TECHNICAL HUB PVT LTD',
-    description: 'Trained in modern full-stack architecture, developing and deploying end-to-end interactive responsive web platforms.',
+    year: '2022 - 2025',
+    title: 'BACHELOR OF COMPUTER APPLICATIONS',
+    organization: 'SOBAN SINGH JEENA UNIVERSITY',
+    description: 'Completed BCA degree with 72.33% aggregate, establishing a strong foundation in programming and software engineering[cite: 2].',
   },
   {
     id: '04',
-    year: '2023 - 2027',
-    title: 'B.TECH IN DATA SCIENCE',
-    organization: 'ADITYA COLLEGE OF ENGINEERING',
-    description: 'Specializing in Machine Learning and System Design. Solved 1200+ algorithm challenges across LeetCode, CodeChef, and GeeksforGeeks.',
+    year: 'NOV 2023 - FEB 2024',
+    title: 'AFFILIATE INTERN',
+    organization: 'DIGITAL FORT',
+    description: 'Designed engaging promotional content for multi-channel campaigns, implemented custom tracking links, and evaluated lead conversion metrics[cite: 2].',
   },
   {
     id: '05',
-    year: '2021 - 2023',
-    title: 'HIGHER SECONDARY (MPC)',
-    organization: 'SRI CHAITANYA JUNIOR COLLEGE',
-    description: 'Completed specialized coursework in Mathematics, Physics, and Chemistry with 90.60% aggregate excellence.',
+    year: '2021 - 2022',
+    title: 'INTERMEDIATE',
+    organization: 'GOVERNMENT INTER COLLEGE ASKOTE',
+    description: 'Completed higher secondary education in Pithoragarh, Uttarakhand with 65.20% aggregate[cite: 2].',
   },
 ];
 
@@ -81,7 +81,7 @@ export const ExperienceSection: React.FC = () => {
             className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            04 / EXPERIENCE
+            04 / EXPERIENCE &amp; EDUCATION
           </span>
           <div className="w-20 h-[1px] bg-gradient-to-r from-[#D4AF37]/80 via-[#8C6D4F]/40 to-transparent" />
         </motion.div>

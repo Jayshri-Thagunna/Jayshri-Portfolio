@@ -4,36 +4,28 @@ import type { Variants } from 'framer-motion';
 
 const bentoCategories = [
   {
-    title: 'FRONTEND ARCHITECTURE',
+    title: 'LANGUAGES & PROGRAMMING',
     badge: 'CORE PILLAR',
-    items: ['React.js', 'React Native', 'Tailwind CSS', 'Electron.js'],
-    description: 'Specialized in building high-performance client applications, custom component libraries, and immersive desktop/mobile interfaces.',
-    stat: '100% RESPONSIVE',
+    items: ['Python', 'C++', 'PHP'],
+    description: 'Experienced in developing software engineering applications, backend services, and academic codebases across multiple languages.',
+    stat: 'MULTI-LANGUAGE',
     colSpan: 'lg:col-span-7',
   },
   {
-    title: 'DISTRIBUTED BACKEND',
-    badge: 'HIGH CONCURRENCY',
-    items: ['Node.js', 'Express.js', 'Spring Boot', 'Docker', 'Redis'],
-    description: 'Engineered RESTful APIs, JWT role-based access control, caching layers, and multi-tenant SaaS backend isolation.',
-    stat: '< 40ms LATENCY',
+    title: 'TECHNOLOGIES & FRAMEWORKS',
+    badge: 'DEVELOPMENT',
+    items: ['FastAPI', 'MySQL', 'GitHub', 'Pandas', 'NumPy'],
+    description: 'Building robust APIs, managing relational database pipelines, maintaining source control workflows, and processing data efficiently.',
+    stat: 'FULL-STACK STACK',
     colSpan: 'lg:col-span-5',
   },
   {
-    title: 'DATA PLATFORMS',
-    badge: 'PERSISTENCE',
-    items: ['MongoDB Atlas', 'PostgreSQL', 'MySQL'],
-    description: 'Designing resilient relational and document schemas with optimized indexing and transaction isolation.',
-    stat: 'ACID & NOSQL',
-    colSpan: 'lg:col-span-5',
-  },
-  {
-    title: 'ALGORITHMS & MACHINE LEARNING',
-    badge: 'INTELLIGENCE',
-    items: ['C++', 'Python', 'Java', 'scikit-learn', 'OpenAI API'],
-    description: '1200+ algorithm problems solved. Applied Random Forest classifiers for real-time risk heatmaps and NLP policy analyzers.',
-    stat: '1200+ SOLVED',
-    colSpan: 'lg:col-span-7',
+    title: 'DOMAIN EXPERTISE',
+    badge: 'ADVANCED TECH',
+    items: ['Retrieval-Augmented Generation', 'Generative AI', 'Agentic AI', 'Data Structures & Algorithms'],
+    description: 'Specialized in building RAG architectures, autonomous agentic intelligence frameworks, and mastering problem-solving through DSA.',
+    stat: 'AI & ALGORITHMS',
+    colSpan: 'lg:col-span-12',
   },
 ];
 
@@ -105,10 +97,10 @@ export const SkillsSection: React.FC = () => {
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-              ARCHITECTURAL MASTERY.
+              TECHNICAL EXPERTISE.
             </span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.35)]">
-              PRECISION APPLIED.
+              INNOVATION APPLIED.
             </span>
           </h2>
         </motion.div>
