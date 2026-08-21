@@ -1,3 +1,4 @@
+// src/components/AboutSection.tsx
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import type { Variants } from 'framer-motion';
@@ -134,7 +135,7 @@ export const AboutSection: React.FC = () => {
               className="text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-10 max-w-xl"
               style={{ fontFamily: "'Montserrat', sans-serif" }}
             >
-              I'm <span className="text-[#F3DBB3] font-medium">Jayshri Thagunna</span>[cite: 2], originally from Pithoragarh, Uttarakhand[cite: 2], currently pursuing an MCA at Lovely Professional University[cite: 2]. Passionate about software engineering, Retrieval-Augmented Generation (RAG)[cite: 2], and Agentic AI architectures, turning complex computational ideas into clean, functional solutions.
+              I'm <span className="text-[#F3DBB3] font-medium">Jayshri Thagunna</span>, originally from Pithoragarh, Uttarakhand, currently pursuing an MCA at Lovely Professional University. Passionate about software engineering, Retrieval-Augmented Generation (RAG), and Agentic AI architectures, turning complex computational ideas into clean, functional solutions.
             </motion.p>
 
             {/* Concise 4-Item Achievement Metrics Grid */}
@@ -151,7 +152,7 @@ export const AboutSection: React.FC = () => {
                   8.17
                 </span>
                 <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
-                  MCA CGPA[cite: 2]
+                  MCA CGPA
                 </span>
               </div>
 
@@ -177,7 +178,7 @@ export const AboutSection: React.FC = () => {
                   72.3%
                 </span>
                 <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
-                  BCA Score[cite: 2]
+                  BCA Score
                 </span>
               </div>
 
@@ -190,7 +191,7 @@ export const AboutSection: React.FC = () => {
                   RAG/AI
                 </span>
                 <span className="text-[10px] font-medium tracking-[0.22em] uppercase text-[#A8988B] mt-0.5">
-                  Core Focus[cite: 2]
+                  Core Focus
                 </span>
               </div>
             </motion.div>
